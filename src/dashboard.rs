@@ -1,9 +1,11 @@
+//use std::sync::mpsc::Receiver;
+
 use crate::{
     ImageState, NasClientApp, SortMode, ViewState,
     network::{self, format_display_name},
 };
 use eframe::egui;
-use egui::Color32;
+use egui::{Color32, RichText};
 
 impl NasClientApp {
     /// # Render dashboard
@@ -13,6 +15,7 @@ impl NasClientApp {
     ///
     ///
     pub fn render_dashboard(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        //========================================================================
         let back_button_raw = egui::RichText::new("⬅ Path Back")
             .color(self.theme.text_dashboard)
             .size(20.0);
@@ -39,6 +42,11 @@ impl NasClientApp {
             .size(14.0);
         let logout_button = egui::Button::new(logout_raw).fill(self.theme.logout_btn);
 
+        let configraw = egui::RichText::new("⚙ Server Config")
+            .color(self.theme.text_dashboard)
+            .size(12.0);
+        let config = egui::Button::new(configraw).fill(self.theme.connect_btn);
+        //=============================================================================
         // Top Navigation Bar
         // the first item is the logout button
         ui.horizontal(|ui| {
@@ -49,7 +57,7 @@ impl NasClientApp {
 
             ui.separator();
             // next is the server config button.
-            if ui.button("⚙ Server Config").clicked() {
+            if ui.add(config).clicked() {
                 self.fetch_remote_config(ctx);
             }
             // now the back button.
@@ -67,27 +75,58 @@ impl NasClientApp {
                     .color(self.theme.list_txt),
             );
             let old_mode = self.sort_mode;
-            ui.label("Sort By: ");
+            ui.label(
+                RichText::new("Sort By: ")
+                    .color(self.theme.list_txt)
+                    .size(10.0)
+                    .strong(),
+            );
             egui::ComboBox::from_id_source("sort_mode_dropdown")
                 .selected_text(match self.sort_mode {
-                    SortMode::NameAsc => "Name (A–Z)",
-                    SortMode::NewestFirst => "Upload Time (Newest)",
-                    SortMode::OldestFirst => "Upload Time (Oldest)",
-                    SortMode::SizeDesc => "Size (Largest)",
+                    SortMode::NameAsc => RichText::new("Name (A–Z)")
+                        .color(self.theme.move_btn)
+                        .size(12.0)
+                        .strong(),
+                    SortMode::NewestFirst => RichText::new("Upload Time (Newest)")
+                        .color(self.theme.move_btn)
+                        .size(12.0)
+                        .strong(),
+                    SortMode::OldestFirst => RichText::new("Upload Time (Oldest)")
+                        .color(self.theme.move_btn)
+                        .size(12.0)
+                        .strong(),
+                    SortMode::SizeDesc => RichText::new("Size (Largest)")
+                        .color(self.theme.move_btn)
+                        .size(12.0)
+                        .strong(),
                 })
                 .show_ui(ui, |ui| {
                     ui.selectable_value(
                         &mut self.sort_mode,
                         SortMode::NewestFirst,
-                        "Upload Time (Newest)",
+                        RichText::new("Upload Time (Newest)")
+                            .color(Color32::WHITE)
+                            .size(11.0),
                     );
                     ui.selectable_value(
                         &mut self.sort_mode,
                         SortMode::OldestFirst,
-                        "Upload Time (Oldest)",
+                        RichText::new("Upload Time (Oldest)")
+                            .color(Color32::WHITE)
+                            .size(11.0),
                     );
-                    ui.selectable_value(&mut self.sort_mode, SortMode::NameAsc, "Name (A–Z)");
-                    ui.selectable_value(&mut self.sort_mode, SortMode::SizeDesc, "Size (Largest)");
+                    ui.selectable_value(
+                        &mut self.sort_mode,
+                        SortMode::NameAsc,
+                        RichText::new("Name: A-Z").color(Color32::WHITE).size(11.0),
+                    );
+                    ui.selectable_value(
+                        &mut self.sort_mode,
+                        SortMode::SizeDesc,
+                        RichText::new("Size: Largest")
+                            .color(Color32::WHITE)
+                            .size(11.0),
+                    );
                 });
 
             if self.sort_mode != old_mode {
@@ -118,8 +157,8 @@ impl NasClientApp {
             ui.add(
                 egui::TextEdit::singleline(&mut self.new_folder_name)
                     .hint_text("New folder name...")
-                    .text_color(Color32::WHITE)
-                    .font(egui::FontId::proportional(24.0)),
+                    .text_color(self.theme.list_txt)
+                    .font(egui::FontId::proportional(15.0)),
             );
             if ui.add(folder_make_button).clicked() {
                 if !self.new_folder_name.is_empty() {
@@ -134,16 +173,13 @@ impl NasClientApp {
                 // 1. Temporarily override the button background colors for this specific menu
                 let visuals = ui.visuals_mut();
                 visuals.widgets.inactive.bg_fill = self.theme.theme_btn;
-                // Optional: You can make the hover state slightly brighter, or keep it the same
                 visuals.widgets.hovered.bg_fill = self.theme.theme_btn;
                 visuals.widgets.active.bg_fill = self.theme.theme_btn;
 
-                // 2. Build your personalized text using your custom dashboard text color
                 let theme_bttn =
                     egui::RichText::new(format!("🎨 Theme: {}", self.active_theme_name))
                         .color(self.theme.text_title)
                         .size(14.0);
-
                 let reload_raw = egui::RichText::new("🔄 Reload Templates")
                     .color(self.theme.text_dashboard)
                     .size(14.0);
@@ -224,14 +260,29 @@ impl NasClientApp {
         if self.is_loading {
             ui.spinner();
         }
-        //All Brand New Stuff 7/6/2026
+        //edit of 12/12/2026
         if !self.selected_files.is_empty() {
             ui.horizontal(|ui| {
                 ui.label(
                     egui::RichText::new(format!("{} files selected", self.selected_files.len()))
-                        .strong(),
+                        .strong()
+                        .color(self.theme.list_txt),
                 );
-                if ui.button("⬇ Download All").clicked() {
+                //======================================================
+                let dlallraw = egui::RichText::new("⬇ Download All")
+                    .color(self.theme.text_dashboard)
+                    .size(12.0);
+                let dlall = egui::Button::new(dlallraw).fill(self.theme.download_btn);
+                let moveallraw = egui::RichText::new("📁 Move Selected")
+                    .color(self.theme.text_dashboard)
+                    .size(12.0);
+                let moveall = egui::Button::new(moveallraw).fill(self.theme.move_btn);
+                let clearraw = egui::RichText::new("🔄 Clear Selection")
+                    .color(self.theme.text_dashboard)
+                    .size(12.0);
+                let clearall = egui::Button::new(clearraw).fill(self.theme.delete_btn);
+                //======================================================
+                if ui.add(dlall).clicked() {
                     // Ask the user for a FOLDER, not a file!
                     if let Some(save_folder) = rfd::FileDialog::new().pick_folder() {
                         // Convert the HashSet into a Vector so we can pass it to our background thread
@@ -246,11 +297,11 @@ impl NasClientApp {
                     }
                 }
 
-                if ui.button("📁 Move Selected").clicked() {
+                if ui.add(moveall).clicked() {
                     self.show_batch_move_modal = true;
                 }
 
-                if ui.button("Clear Selection").clicked() {
+                if ui.add(clearall).clicked() {
                     self.selected_files.clear();
                 }
             });
@@ -664,55 +715,71 @@ impl NasClientApp {
                 });
         }
 
-        // 2. THE SERVER CONFIG MODAL
+        //THE SERVER CONFIG MODAL
         if self.show_config_modal {
             let mut trigger_save = false;
             let mut close_modal = false;
 
-            egui::Window::new("⚙ Server Configuration")
-                .collapsible(false)
-                .resizable(false)
-                .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
-                .show(ui.ctx(), |ui| {
-                    // 2. We do the mutable borrow INSIDE the window now
-                    if let Some(config) = &mut self.active_config {
-                        ui.label("Max Upload Size:");
-
-                        // Convert the backend's bytes into a Megabyte decimal
-                        let mut size_in_mb = config.max_upload_size as f64 / 1_048_576.0;
-
-                        // 2. Draw the DragValue using the MB variable
-                        // We also add a visual " MB" suffix so it looks professional!
-                        if ui
-                            .add(
-                                egui::DragValue::new(&mut size_in_mb)
-                                    .speed(100.0) // Dragging moves it by 1 MB at a time
-                                    .suffix(" MB"),
-                            )
-                            .changed()
-                        {
-                            // 3. If the user edits the number, convert it back to bytes immediately!
-                            config.max_upload_size = (size_in_mb * 1_048_576.0) as u64;
-                        }
-
-                        ui.add_space(10.0);
-
-                        ui.label("Upload Speed Limit (Bytes per second): (0 = Unlimited)");
-                        ui.add(egui::DragValue::new(&mut config.upload_speed_bps).speed(1024.0));
-
-                        ui.add_space(20.0);
-
-                        ui.horizontal(|ui| {
-                            // ONLY flip the booleans inside the closure. No `self` calls here
-                            if ui.button("Save & Apply").clicked() {
-                                trigger_save = true;
-                            }
-                            if ui.button("Cancel").clicked() {
-                                close_modal = true;
-                            }
-                        });
+            egui::Window::new(
+                RichText::new("⚙ Server Configuration") //made much prettier
+                    .color(self.theme.list_txt)
+                    .size(12.0),
+            )
+            .collapsible(false)
+            .resizable(false)
+            .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
+            .show(ui.ctx(), |ui| {
+                if let Some(config) = &mut self.active_config {
+                    ui.label(
+                        RichText::new("Max Upload Size:")
+                            .color(Color32::WHITE)
+                            .size(11.0),
+                    ); //serve a better product than before
+                    let mut size_in_mb = config.max_upload_size as f64 / 1_048_576.0;
+                    if ui
+                        .add(
+                            egui::DragValue::new(&mut size_in_mb)
+                                .speed(100.0) // Dragging moves it by 1 MB at a time
+                                .suffix(" MB"),
+                        )
+                        .changed()
+                    {
+                        // 3. If the user edits the number, convert it back to bytes immediately!
+                        config.max_upload_size = (size_in_mb * 1_048_576.0) as u64;
                     }
-                });
+
+                    ui.add_space(10.0);
+
+                    ui.label(
+                        RichText::new("Upload Speed Limit (Bytes per second): (0 = Unlimited)")
+                            .color(Color32::WHITE)
+                            .size(11.0),
+                    );
+                    ui.add(egui::DragValue::new(&mut config.upload_speed_bps).speed(1024.0));
+
+                    ui.add_space(20.0);
+
+                    ui.horizontal(|ui| {
+                        // ONLY flip the booleans inside the closure. No `self` calls here
+                        //===============================================
+                        let saveraw = egui::RichText::new("Save & Apply")
+                            .color(self.theme.text_dashboard)
+                            .size(12.0);
+                        let save = egui::Button::new(saveraw).fill(self.theme.download_btn);
+                        let cancelraw = egui::RichText::new("Cancel")
+                            .color(self.theme.text_dashboard)
+                            .size(12.0);
+                        let cancel = egui::Button::new(cancelraw).fill(self.theme.delete_btn);
+                        //===============================================
+                        if ui.add(save).clicked() {
+                            trigger_save = true;
+                        }
+                        if ui.add(cancel).clicked() {
+                            close_modal = true;
+                        }
+                    });
+                }
+            });
 
             // Safely outside the closure, the borrow is dropped, so we can freely use `self` again!
             if trigger_save {
