@@ -18,17 +18,17 @@ impl NasClientApp {
         //========================================================================
         let back_button_raw = egui::RichText::new("⬅ Path Back")
             .color(self.theme.text_dashboard)
-            .size(20.0);
+            .size(13.0);
         let back_button = egui::Button::new(back_button_raw).fill(self.theme.path_btn);
 
         let upload_button_raw = egui::RichText::new("📤 Upload File")
             .color(self.theme.text_dashboard)
-            .size(20.0);
+            .size(13.0);
         let upload_button = egui::Button::new(upload_button_raw).fill(self.theme.upload_btn);
 
         let folder_make_button_raw = egui::RichText::new("📁 Create Folder")
             .color(self.theme.text_dashboard)
-            .size(20.0);
+            .size(13.0);
         let folder_make_button =
             egui::Button::new(folder_make_button_raw).fill(self.theme.folder_btn);
 
@@ -175,7 +175,7 @@ impl NasClientApp {
                 visuals.widgets.inactive.bg_fill = self.theme.theme_btn;
                 visuals.widgets.hovered.bg_fill = self.theme.theme_btn;
                 visuals.widgets.active.bg_fill = self.theme.theme_btn;
-
+                //==============================================================
                 let theme_bttn =
                     egui::RichText::new(format!("🎨 Theme: {}", self.active_theme_name))
                         .color(self.theme.text_title)
@@ -184,6 +184,7 @@ impl NasClientApp {
                     .color(self.theme.text_dashboard)
                     .size(14.0);
                 let reload_button = egui::Button::new(reload_raw).fill(self.theme.theme_btn);
+                //==============================================================
                 // 3. Draw the actual dropdown menu
                 ui.menu_button(theme_bttn, |ui| {
                     if ui.add(reload_button).clicked() {
@@ -312,6 +313,15 @@ impl NasClientApp {
         egui::ScrollArea::vertical().show(ui, |ui| {
             for file in self.files.clone() {
                 ui.horizontal(|ui| {
+                //============================================================
+                let is_locked = self.locked_items.contains(&file.name); //new thing
+
+                let folder_open_button_raw = egui::RichText::new("Open Folder")
+                    .color(self.theme.text_primary)
+                    .size(18.0);
+                let folder_open_button =
+                    egui::Button::new(folder_open_button_raw).fill(self.theme.open_btn);
+                //==============================================================
                     if file.is_dir {
                         ui.label(
                             egui::RichText::new("📁")
@@ -322,22 +332,13 @@ impl NasClientApp {
                         ui.label(
                             egui::RichText::new(&file.name)
                                 .strong()
-                                .font(egui::FontId::proportional(24.0))
+                                .font(egui::FontId::proportional(24.0)) //good text size
                                 .color(self.theme.list_txt),
                         );
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            let is_locked = self.locked_items.contains(&file.name); //new thing
-
-                            let folder_open_button_raw = egui::RichText::new("Open Folder")
-                                .color(self.theme.text_primary)
-                                .size(24.0);
-                            let folder_open_button =
-                                egui::Button::new(folder_open_button_raw).fill(self.theme.open_btn);
-
-                            //new item to raise the lock flag
-                            //
-                            //
+                            //raise lock flag
                             if !is_locked {
+                                //========================================================
                                 let folder_delete_button_raw = egui::RichText::new("🗑 delete")
                                     .color(self.theme.text_primary)
                                     .size(12.0);
@@ -380,9 +381,10 @@ impl NasClientApp {
 
                             ui.add_space(5.0);
                             if !is_locked {
+                                //=========================================================
                                 let folder_move_button_raw = egui::RichText::new("Move")
                                     .color(self.theme.text_primary)
-                                    .size(24.0);
+                                    .size(18.0);
                                 let folder_move_button = egui::Button::new(folder_move_button_raw)
                                     .fill(self.theme.move_btn);
 
@@ -395,14 +397,13 @@ impl NasClientApp {
                             } else {
                                 "🔒 Lock"
                             };
+
                             let lock_button_raw = egui::RichText::new(lock_text)
                                 .color(self.theme.text_primary)
-                                .size(20.0);
-
-                            // You can use a generic dark grey fill, or add a lock_btn color to your style.ini
+                                .size(15.0);
                             let lock_button =
                                 egui::Button::new(lock_button_raw).fill(self.theme.move_btn);
-
+                            //==========================================================
                             if ui.add(lock_button).clicked() {
                                 if is_locked {
                                     self.locked_items.remove(&file.name);
@@ -471,13 +472,13 @@ impl NasClientApp {
                                     );
                                 }
                                 Some(ImageState::Loading) => {
-                                    ui.spinner(); // Show a loading wheel while it downloads
+                                    ui.spinner(); // Show a loading wheel while it downloads (delivered by host)
                                 }
                                 Some(ImageState::Failed) => {
                                     ui.label("🖼️"); // Fallback to emoji if it broke
                                 }
                                 None => {
-                                    // We haven't asked for this image yet! Queue it up and show a spinner for now.
+                                        //nothing?
                                     self.fetch_preview(file.name.clone(), ctx);
                                     ui.spinner();
                                 }
@@ -501,7 +502,7 @@ impl NasClientApp {
                                     .color(self.theme.list_txt),
                             );
                         } else {
-                            // Standard file icon BOORINGG
+                            // Standard file icon BOORINGG!
                             ui.label(
                                 egui::RichText::new("📄")
                                     .font(egui::FontId::proportional(24.0))
@@ -534,23 +535,23 @@ impl NasClientApp {
                         }
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             let is_locked = self.locked_items.contains(&file.name); //new thing
-
+                            //=======================================================
                             let file_download_raw = egui::RichText::new("⬇ Download")
                                 .color(self.theme.text_primary)
-                                .size(24.0);
+                                .size(15.0);
                             let file_download_button =
                                 egui::Button::new(file_download_raw).fill(self.theme.download_btn);
-                            //this is where the second fix begins
-                            //
-                            //
+                            //========================================================
+
                             if !is_locked {
+                                //=============================================================
                                 let folder_delete_button_raw = egui::RichText::new("🗑 delete")
                                     .color(self.theme.text_primary)
                                     .size(12.0);
                                 let folder_delete_button =
                                     egui::Button::new(folder_delete_button_raw)
                                         .fill(self.theme.delete_btn);
-
+                                //=============================================================
                                 if ui.add(folder_delete_button).clicked() {
                                     //improved delete logic
 
@@ -572,7 +573,7 @@ impl NasClientApp {
                                 }
                             }
 
-                            ui.add_space(20.0);
+                            ui.add_space(10.0);
                             if ui.add(file_download_button).clicked() {
                                 // Prompt user for where to save the file!
                                 if let Some(save_path) =
@@ -583,11 +584,13 @@ impl NasClientApp {
                             }
                             // For Files:
                             if !is_locked {
+                                //======================================================
                                 let file_move_raw = egui::RichText::new("Move")
                                     .color(self.theme.text_primary)
-                                    .size(24.0);
+                                    .size(15.0);
                                 let file_move_button =
                                     egui::Button::new(file_move_raw).fill(self.theme.move_btn);
+                                //=======================================================
                                 if ui.add(file_move_button).clicked() {
                                     self.moving_item = Some(file.name.clone());
                                 }
@@ -600,7 +603,7 @@ impl NasClientApp {
                             };
                             let lock_button_raw = egui::RichText::new(lock_text)
                                 .color(self.theme.text_primary)
-                                .size(20.0);
+                                .size(15.0);
 
                             // You can use a generic dark grey fill, or add a lock_btn color to your style.ini
                             let lock_button =
