@@ -401,7 +401,7 @@ impl eframe::App for NasClientApp {
 
                     if self.upload_queue.is_empty() {
                         self.status_message =
-                            format!("Finished uploading '{}'. All uploads complete!", name);
+                            format!("Finished uploading '{}'. \nAll uploads complete!", name);
                     } else {
                         self.process_next_upload(ctx);
                     }

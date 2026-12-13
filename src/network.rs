@@ -1,6 +1,6 @@
 use crate::{
     AppConfig, AppMsg, AppTheme, CONFIG_FILE, HTTP_CLIENT, HashMap, ImageState, ListResponse,
-    MoveRequest, NasClientApp, PROTECTIONS_FILE, QueuedUpload, STYLE_FILE, SortMode,
+    MoveRequest, NasClientApp, PROTECTIONS_FILE, QueuedUpload, STYLE_FILE, SortMode, network,
 };
 use eframe::egui;
 use std::{path::PathBuf, thread};
@@ -56,7 +56,17 @@ impl NasClientApp {
             ctx_clone.request_repaint();
         });
     }
+    pub fn refresh_templates(&mut self) {
+        //perfect for a new function!
+        // Re-read the text file from the hard drive
+        self.available_themes = network::load_theme_templates();
 
+        // If the user edited the currently active theme, apply the changes instantly!
+        if let Some(updated_theme) = self.available_themes.get(&self.active_theme_name) {
+            self.theme = *updated_theme;
+            network::save_theme(&self.active_theme_name, &self.theme);
+        }
+    }
     pub fn upload_files(&mut self, file_paths: Vec<PathBuf>, ctx: &egui::Context) {
         for file_path in file_paths {
             self.upload_queue.push_back(QueuedUpload {

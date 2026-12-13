@@ -134,8 +134,13 @@ impl NasClientApp {
             }
             //refresh button is last of the top.
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui.add(refresh_button).clicked() {
+                if ui.add(refresh_button).clicked() { //12.13.2026 - Empowering the refresh button
                     self.refresh_files(ctx);
+                    //all new use cases:
+                    self.refresh_templates();
+                    self.item_pending_deletion = None;
+                    self.selected_files.clear();
+                    self.status_message = String::from("🔄 Refreshed Dashboard");
                 }
             });
         });
@@ -185,19 +190,10 @@ impl NasClientApp {
                     .size(14.0);
                 let reload_button = egui::Button::new(reload_raw).fill(self.theme.theme_btn);
                 //==============================================================
-                // 3. Draw the actual dropdown menu
+                // Draw the actual dropdown menu
                 ui.menu_button(theme_bttn, |ui| {
                     if ui.add(reload_button).clicked() {
-                        // Re-read the text file from the hard drive
-                        self.available_themes = network::load_theme_templates();
-
-                        // If the user edited the currently active theme, apply the changes instantly!
-                        if let Some(updated_theme) =
-                            self.available_themes.get(&self.active_theme_name)
-                        {
-                            self.theme = *updated_theme;
-                            network::save_theme(&self.active_theme_name, &self.theme);
-                        }
+                        self.refresh_templates();
 
                         ui.close_menu();
                     }
@@ -235,6 +231,7 @@ impl NasClientApp {
 
         if self.is_uploading || !self.upload_queue.is_empty() {
             ui.horizontal(|ui| {
+
                 if let Some(progress) = self.upload_progress {
                     ui.add(
                         egui::ProgressBar::new(progress)
@@ -242,13 +239,23 @@ impl NasClientApp {
                             .animate(true),
                     );
                 }
-                if !self.upload_queue.is_empty() {
-                    ui.label(format!("(+{} queued)", self.upload_queue.len()));
-                    if ui.button("Clear Queue").clicked() {
-                        self.upload_queue.clear();
-                    }
-                }
             });
+                if !self.upload_queue.is_empty() {
+            ui.horizontal(|ui| {
+                    //==========================
+                    let queueraw = egui::RichText::new("Clear Queue")
+                        .color(self.theme.text_dashboard)
+                        .size(14.0);
+                    let queue = egui::Button::new(queueraw).fill(self.theme.refresh_btn);
+                    //==========================
+                    ui.separator();
+                    ui.label(format!("(+{} queued)", self.upload_queue.len())); //made this actually appear onto the screen
+                    if ui.add(queue).clicked() {
+                        self.upload_queue.clear(); //gave the queue button its own color, instead of dull grey
+                    }
+
+                });
+        }
         }
         ui.separator();
 
