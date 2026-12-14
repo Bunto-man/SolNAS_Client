@@ -1,7 +1,7 @@
+use crate::{AppMsg, AuthRequest, AuthResponse, HTTP_CLIENT, NasClientApp, network};
 use eframe::egui;
 use std::thread;
-
-use crate::{AppMsg, AuthRequest, AuthResponse, HTTP_CLIENT, NasClientApp, network};
+use std::time::Duration;
 
 impl NasClientApp {
     /// # Render Login
@@ -81,7 +81,12 @@ impl NasClientApp {
                         let url = format!("https://{}:8080/api/auth", ip);
                         let payload = AuthRequest { password: pwd };
 
-                        match client.post(&url).json(&payload).send() {
+                        match client
+                            .post(&url)
+                            .timeout(Duration::from_secs(5)) //12.14.2026 - Changed timeout duration to 5 seconds
+                            .json(&payload)
+                            .send()
+                        {
                             Ok(res) => {
                                 if res.status().is_success() {
                                     if let Ok(data) = res.json::<AuthResponse>() {
@@ -91,13 +96,15 @@ impl NasClientApp {
                                         .unwrap();
                                     }
                                 } else {
-                                    tx.send(AppMsg::LoginFailed("Invalid password".to_string()))
-                                        .unwrap();
+                                    tx.send(AppMsg::LoginFailed(
+                                        "Password Error: Invalid Password".to_string(),
+                                    ))
+                                    .unwrap();
                                 }
                             }
                             Err(_) => tx
                                 .send(AppMsg::LoginFailed(
-                                    "Network error ( Is the server running? )".to_string(),
+                                    "Network Error: Could Not Find Host Server".to_string(), //12.14.2026 - changed this error message
                                 ))
                                 .unwrap(),
                         }
@@ -108,7 +115,10 @@ impl NasClientApp {
 
         if !self.status_message.is_empty() {
             ui.add_space(10.0);
+            ui.separator();
             ui.label(egui::RichText::new(&self.status_message).color(self.theme.list_txt));
+            ui.add_space(10.0);
+            ui.separator();
         }
     }
 }

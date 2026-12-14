@@ -453,7 +453,7 @@ fn main() {
             .with_inner_size([1000.0, 800.0])
             .with_title("SolNAS Client")
             .with_transparent(true)
-            .with_resizable(false), //allow transparency
+            .with_resizable(false), //allow transparency without crashing
         ..Default::default()
     };
 
