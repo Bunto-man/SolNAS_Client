@@ -795,7 +795,7 @@ impl NasClientApp {
 
             egui::Window::new(
                 RichText::new("⚙ Server Configuration") //made much prettier
-                    .color(self.theme.list_txt)
+                    .color(Color32::WHITE)
                     .size(12.0),
             )
             .collapsible(false)
