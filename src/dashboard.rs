@@ -6,6 +6,7 @@ use crate::{
 };
 use eframe::egui;
 use egui::{Color32, RichText};
+//use egui::menu::menu_image_button;
 
 impl NasClientApp {
     /// # Render dashboard
@@ -45,7 +46,7 @@ impl NasClientApp {
         let configraw = egui::RichText::new("⚙ Server Config")
             .color(self.theme.text_dashboard)
             .size(12.0);
-        let config = egui::Button::new(configraw).fill(self.theme.connect_btn);
+        let config = egui::Button::new(configraw).fill(self.theme.connect_btn); //copycat
         //=============================================================================
         // Top Navigation Bar
         // the first item is the logout button
@@ -74,6 +75,65 @@ impl NasClientApp {
                     .strong()
                     .color(self.theme.list_txt),
             );
+        //     ui.scope(|ui| {
+        //         // 1. Temporarily override the button background colors for this specific menu
+        //         let visuals = ui.visuals_mut();
+        //         visuals.widgets.inactive.weak_bg_fill = self.theme.theme_btn;
+        //         visuals.widgets.hovered.weak_bg_fill = self.theme.theme_btn;
+        //         visuals.widgets.active.weak_bg_fill = self.theme.theme_btn;
+        //         //==============================================================
+        //         let theme_bttn =
+        //             egui::RichText::new(format!("🎨 Theme: {}", self.active_theme_name))
+        //                 .color(self.theme.text_title)
+        //                 .size(14.0);
+        //         let reload_raw = egui::RichText::new("🔄 Reload Templates")
+        //             .color(self.theme.text_dashboard)
+        //             .size(14.0);
+        //         let reload_button = egui::Button::new(reload_raw).fill(self.theme.theme_btn);
+        //         //==============================================================
+        //         // Draw the actual dropdown menu
+        //         ui.menu_button(theme_bttn, |ui| {
+        //             if ui.add(reload_button).clicked() {
+        //                 self.refresh_templates();
+
+        //                 ui.close_menu();
+        //             }
+        //             ui.separator();
+
+        //             let mut theme_names: Vec<&String> = self.available_themes.keys().collect();
+        //             theme_names.sort();
+
+        //             for name in theme_names {
+        //                 let is_active = self.active_theme_name == *name;
+        //                 let display_text = if is_active {
+        //                     format!("✔ {}", name)
+        //                 } else {
+        //                     name.to_string()
+        //                 };
+
+        //                 // Apply the primary text color to the dropdown list items
+        //                 let option_text =
+        //                     egui::RichText::new(display_text).color(self.theme.theme_btn);
+
+        //                 if ui.button(option_text).clicked() {
+        //                     if let Some(new_theme) = self.available_themes.get(name) {
+        //                         self.theme = *new_theme;
+        //                         self.active_theme_name = name.clone();
+
+        //                         // Save the selection
+        //                         network::save_theme(&self.active_theme_name, &self.theme);
+        //                     }
+        //                     ui.close_menu();
+        //                 }
+        //             }
+        //         });
+        //     });
+        // });
+        ui.scope(|ui| {
+            let visuals = ui.visuals_mut();
+                    visuals.widgets.inactive.weak_bg_fill = self.theme.download_btn; //copycat
+                    visuals.widgets.hovered.weak_bg_fill = self.theme.download_btn;
+                    visuals.widgets.active.weak_bg_fill = self.theme.download_btn;
             let old_mode = self.sort_mode;
             ui.label(
                 RichText::new("Sort By: ")
@@ -84,19 +144,19 @@ impl NasClientApp {
             egui::ComboBox::from_id_source("sort_mode_dropdown")
                 .selected_text(match self.sort_mode {
                     SortMode::NameAsc => RichText::new("Name (A–Z)")
-                        .color(self.theme.move_btn)
+                        .color(self.theme.text_dashboard)
                         .size(12.0)
                         .strong(),
                     SortMode::NewestFirst => RichText::new("Upload Time (Newest)")
-                        .color(self.theme.move_btn)
+                        .color(self.theme.text_dashboard)
                         .size(12.0)
                         .strong(),
                     SortMode::OldestFirst => RichText::new("Upload Time (Oldest)")
-                        .color(self.theme.move_btn)
+                        .color(self.theme.text_dashboard)
                         .size(12.0)
                         .strong(),
                     SortMode::SizeDesc => RichText::new("Size (Largest)")
-                        .color(self.theme.move_btn)
+                        .color(self.theme.text_dashboard)
                         .size(12.0)
                         .strong(),
                 })
@@ -106,26 +166,29 @@ impl NasClientApp {
                         SortMode::NewestFirst,
                         RichText::new("Upload Time (Newest)")
                             .color(Color32::WHITE)
-                            .size(11.0),
+                            .size(11.0)
+                            .strong(),
                     );
                     ui.selectable_value(
                         &mut self.sort_mode,
                         SortMode::OldestFirst,
                         RichText::new("Upload Time (Oldest)")
                             .color(Color32::WHITE)
-                            .size(11.0),
+                            .size(11.0)
+                            .strong(),
                     );
                     ui.selectable_value(
                         &mut self.sort_mode,
                         SortMode::NameAsc,
-                        RichText::new("Name: A-Z").color(Color32::WHITE).size(11.0),
+                        RichText::new("Name: A-Z").color(Color32::WHITE).size(11.0).strong(),
                     );
                     ui.selectable_value(
                         &mut self.sort_mode,
                         SortMode::SizeDesc,
                         RichText::new("Size: Largest")
                             .color(Color32::WHITE)
-                            .size(11.0),
+                            .size(11.0)
+                            .strong(),
                     );
                 });
 
@@ -135,7 +198,7 @@ impl NasClientApp {
             //refresh button is last of the top.
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui.add(refresh_button).clicked() { //12.13.2026 - Empowering the refresh button
-                    self.refresh_files(ctx);
+                    self.refresh_files(ctx);//first use case
                     //all new use cases:
                     self.refresh_templates();
                     self.item_pending_deletion = None;
@@ -143,6 +206,7 @@ impl NasClientApp {
                     self.status_message = String::from("🔄 Refreshed Dashboard");
                 }
             });
+        });
         });
 
         ui.separator();
@@ -177,18 +241,18 @@ impl NasClientApp {
             ui.scope(|ui| {
                 // 1. Temporarily override the button background colors for this specific menu
                 let visuals = ui.visuals_mut();
-                visuals.widgets.inactive.bg_fill = self.theme.theme_btn;
-                visuals.widgets.hovered.bg_fill = self.theme.theme_btn;
-                visuals.widgets.active.bg_fill = self.theme.theme_btn;
+                visuals.widgets.inactive.weak_bg_fill = self.theme.theme_btn;
+                visuals.widgets.hovered.weak_bg_fill = self.theme.theme_btn;
+                visuals.widgets.active.weak_bg_fill = self.theme.theme_btn;
                 //==============================================================
                 let theme_bttn =
                     egui::RichText::new(format!("🎨 Theme: {}", self.active_theme_name))
-                        .color(self.theme.text_title)
+                        .color(self.theme.text_dashboard)
                         .size(14.0);
                 let reload_raw = egui::RichText::new("🔄 Reload Templates")
                     .color(self.theme.text_dashboard)
                     .size(14.0);
-                let reload_button = egui::Button::new(reload_raw).fill(self.theme.theme_btn);
+                let reload_button = egui::Button::new(reload_raw).fill(self.theme.theme_btn); //fine
                 //==============================================================
                 // Draw the actual dropdown menu
                 ui.menu_button(theme_bttn, |ui| {
@@ -246,11 +310,11 @@ impl NasClientApp {
                     let queueraw = egui::RichText::new("Clear Queue")
                         .color(self.theme.text_dashboard)
                         .size(14.0);
-                    let queue = egui::Button::new(queueraw).fill(self.theme.refresh_btn);
+                    let queuebttn = egui::Button::new(queueraw).fill(self.theme.refresh_btn); //copycat
                     //==========================
                     ui.separator();
                     ui.label(format!("(+{} queued)", self.upload_queue.len())); //made this actually appear onto the screen
-                    if ui.add(queue).clicked() {
+                    if ui.add(queuebttn).clicked() {
                         self.upload_queue.clear(); //gave the queue button its own color, instead of dull grey
                     }
 
@@ -288,7 +352,7 @@ impl NasClientApp {
                 let clearraw = egui::RichText::new("🔄 Clear Selection")
                     .color(self.theme.text_dashboard)
                     .size(12.0);
-                let clearall = egui::Button::new(clearraw).fill(self.theme.delete_btn);
+                let clearall = egui::Button::new(clearraw).fill(self.theme.refresh_btn);
                 //======================================================
                 if ui.add(dlall).clicked() {
                     // Ask the user for a FOLDER, not a file!
@@ -409,7 +473,7 @@ impl NasClientApp {
                                 .color(self.theme.text_primary)
                                 .size(15.0);
                             let lock_button =
-                                egui::Button::new(lock_button_raw).fill(self.theme.move_btn);
+                                egui::Button::new(lock_button_raw).fill(self.theme.move_btn); //copycat
                             //==========================================================
                             if ui.add(lock_button).clicked() {
                                 if is_locked {
@@ -612,9 +676,8 @@ impl NasClientApp {
                                 .color(self.theme.text_primary)
                                 .size(15.0);
 
-                            // You can use a generic dark grey fill, or add a lock_btn color to your style.ini
                             let lock_button =
-                                egui::Button::new(lock_button_raw).fill(self.theme.move_btn);
+                                egui::Button::new(lock_button_raw).fill(self.theme.move_btn); //copycat
 
                             if ui.add(lock_button).clicked() {
                                 if is_locked {
@@ -775,11 +838,11 @@ impl NasClientApp {
                         let saveraw = egui::RichText::new("Save & Apply")
                             .color(self.theme.text_dashboard)
                             .size(12.0);
-                        let save = egui::Button::new(saveraw).fill(self.theme.download_btn);
+                        let save = egui::Button::new(saveraw).fill(self.theme.download_btn); //fine
                         let cancelraw = egui::RichText::new("Cancel")
                             .color(self.theme.text_dashboard)
                             .size(12.0);
-                        let cancel = egui::Button::new(cancelraw).fill(self.theme.delete_btn);
+                        let cancel = egui::Button::new(cancelraw).fill(self.theme.delete_btn); //fine
                         //===============================================
                         if ui.add(save).clicked() {
                             trigger_save = true;
