@@ -1,6 +1,6 @@
 Here are some templates to use in the client!
 Simply copy paste them into the style.ini file after running the program.
-new colors leech off old colors for now.               connect to queue, download to sort,  theme to config.  move to lock
+new colors leech off old colors for now.               connect to queue, theme to config, download to sort, move to lock
 
 PinkPig:
 
@@ -22,10 +22,10 @@ path_btn = #ff8b8b
 folder_btn = #f535c5
 theme_btn = #ff8b8b
 queue_btn = #c183ce
-config_btn = #ff8b8b
+config_btn = #913f50
 sort_btn = #f535c5
-lock_btn_folder = #ff8b8b
-lock_btn_file = #ff8b8b
+lock_btn_folder = #fa5f5f
+lock_btn_file = #fa5f5f
 
 Powerline:
 
@@ -46,6 +46,11 @@ refresh_btn = #62dbeb
 path_btn = #62dbeb
 folder_btn = #62dbeb
 theme_btn = #62dbeb
+queue_btn = #62dbeb
+config_btn = #5de78b
+sort_btn = #5de78b
+lock_btn_folder = #62dbeb
+lock_btn_file = #5de78b
 
 
 Defaultio (Ugly Purple):
@@ -67,6 +72,11 @@ refresh_btn = #ac5ddc
 path_btn = #5ddcab
 folder_btn = #ac5ddc
 theme_btn = #f07d12
+queue_btn = #fcba00
+config_btn = #f07d12
+sort_btn = #28a792
+lock_btn_folder = #f07d12
+lock_btn_file = #f07d12
 
 
 Rainbow Light:
@@ -78,16 +88,21 @@ Text_dashboard = #141414
 text_title =     #9dff00
 list_txt =        #0c0c0c
 download_btn = #4b4eff
-upload_btn = #d30909
+upload_btn = #5ddcab
 delete_btn = #ff91a1
 move_btn = #f07d12
-logout_btn = #ffd902
+logout_btn = #e302df
 connect_btn = #fcba00
 open_btn = #848cff
-refresh_btn = #38b84d
+refresh_btn = #5ddcab
 path_btn = #5ddcab
 folder_btn = #d32000
 theme_btn = #fcba00
+queue_btn = #fcba00
+config_btn = #fcba00
+sort_btn = #4b4eff
+lock_btn_folder = #f07d12
+lock_btn_file = #848cff
 
 
 Rainbow Dark:
@@ -95,7 +110,7 @@ Rainbow Dark:
 [Colors]
 background = #252525
 Text_Primary = #0f0f0f
-Text_dashboard = #f1ecf7
+Text_dashboard = #1c1c1c
 text_title =     #88dd00
 list_txt =        #f1ecf7
 download_btn = #4b4eff
@@ -105,10 +120,15 @@ move_btn = #f07d12
 logout_btn = #f07d12
 connect_btn = #0021db
 open_btn = #848cff
-refresh_btn = #38b84d
-path_btn = #5ddcab
+refresh_btn = #17b075
+path_btn = #17b075
 folder_btn = #d32000
 theme_btn = #5165d6
+queue_btn = #0021db
+config_btn = #5165d6
+sort_btn = #4b4eff
+lock_btn_folder = #d952c2
+lock_btn_file = #cc83c0
 
 
 Ghastly Ghost:
@@ -117,8 +137,8 @@ Ghastly Ghost:
 background = #faf8e31e
 Text_Primary = #000000
 Text_dashboard = #000000
-text_title =     #000000
-list_txt =        #000000
+text_title =     #ffffff
+list_txt =        #ffffff
 download_btn = #eeeac771
 upload_btn = #6bf87771
 delete_btn = #ee736f71
@@ -130,6 +150,11 @@ refresh_btn = #eeeac771
 path_btn = #eeeac771
 folder_btn = #eeeac771
 theme_btn = #eeeac771
+queue_btn = #eeeac771
+config_btn = #eeeac771
+sort_btn = #eeeac771
+lock_btn_folder = #eeeac771
+lock_btn_file = #eeeac771
 
 
 Truly Glass:
@@ -151,6 +176,11 @@ refresh_btn = #faf9ee10
 path_btn = #faf9ee10
 folder_btn = #faf9ee10
 theme_btn = #faf9ee10
+queue_btn = #faf9ee10
+config_btn = #faf9ee10
+sort_btn = #faf9ee10
+lock_btn_folder = #faf9ee10
+lock_btn_file = #faf9ee10
 
 
 Toxic Punk:
@@ -172,6 +202,11 @@ refresh_btn = #a35cf3
 path_btn = #278004
 folder_btn = #278004
 theme_btn = #a35cf3
+queue_btn = #f30000a1
+config_btn = #a35cf3
+sort_btn = #278004
+lock_btn_folder = #cf7c00
+lock_btn_file = #cf7c00
 
 
 ThisCannotContinue:
@@ -192,7 +227,12 @@ open_btn = #3a3933
 refresh_btn = #3a3933
 path_btn = #3a3933
 folder_btn = #3a3933
-theme_btn = #79776d
+theme_btn = #3a3933
+queue_btn = #3a3933
+config_btn = #3a3933
+sort_btn = #3a3933
+lock_btn_folder = #3a3933
+lock_btn_file = #3a3933
 
 
 Windows7:
@@ -214,6 +254,11 @@ refresh_btn = #0059ff
 path_btn = #4ca701
 folder_btn = #4ca701
 theme_btn = #00ffbf
+queue_btn = #ffee00
+config_btn = #00ffbf
+sort_btn = #4ca701
+lock_btn_folder = #da5903
+lock_btn_file = #da5903
 
 
 GreenTwintails2007:
@@ -235,6 +280,11 @@ refresh_btn = #00fff2
 path_btn = #00fff2
 folder_btn = #00fff2
 theme_btn = #fc155a
+queue_btn = #00fff2
+config_btn = #fc155a
+sort_btn = #00fff2
+lock_btn_folder = #00ff95
+lock_btn_file = #00ff95
 
 
 RedTwinDrills:
@@ -256,6 +306,11 @@ refresh_btn = #b31313
 path_btn = #c96e07
 folder_btn = #b31313
 theme_btn = #ff0241
+queue_btn = #b31313
+config_btn = #ff0241
+sort_btn = #b31313
+lock_btn_folder = #b31313
+lock_btn_file = #b31313
 
 
 Mono Shade:
@@ -277,6 +332,11 @@ refresh_btn = #c9c7c7
 path_btn = #c9c7c7
 folder_btn = #c9c7c7
 theme_btn = #c3c9dd
+queue_btn = #c9c7c7
+config_btn = #c3c9dd
+sort_btn = #c9c7c7
+lock_btn_folder = #c9c7c7
+lock_btn_file = #c9c7c7
 
 
 Dark Mode:
@@ -297,7 +357,12 @@ open_btn = #7e7d44
 refresh_btn = #44587e
 path_btn = #44587e
 folder_btn = #44587e
-theme_btn = #639aff
+theme_btn = #8e22f2
+queue_btn = #44587e
+config_btn = #8e22f2
+sort_btn = #44587e
+lock_btn_folder = #447e49
+lock_btn_file = #447e49
 
 Nightmare:
 
@@ -317,4 +382,9 @@ open_btn = #7500d7
 refresh_btn = #8b00ff
 path_btn = #8b00ff
 folder_btn = #8b00ff
-theme_btn = #8b00ff
+theme_btn = #ab4dfa
+queue_btn = #8b00ff
+config_btn = #c800fa
+sort_btn = #7500d7
+lock_btn_folder = #7b31fb
+lock_btn_file = #620cf5
