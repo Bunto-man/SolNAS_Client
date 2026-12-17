@@ -46,7 +46,7 @@ impl NasClientApp {
         let configraw = egui::RichText::new("⚙ Server Config")
             .color(self.theme.text_dashboard)
             .size(12.0);
-        let config = egui::Button::new(configraw).fill(self.theme.connect_btn); //copycat
+        let config = egui::Button::new(configraw).fill(self.theme.config_btn);
         //=============================================================================
         // Top Navigation Bar
         // the first item is the logout button
@@ -131,9 +131,9 @@ impl NasClientApp {
         // });
         ui.scope(|ui| {
             let visuals = ui.visuals_mut();
-                    visuals.widgets.inactive.weak_bg_fill = self.theme.download_btn; //copycat
-                    visuals.widgets.hovered.weak_bg_fill = self.theme.download_btn;
-                    visuals.widgets.active.weak_bg_fill = self.theme.download_btn;
+                    visuals.widgets.inactive.weak_bg_fill = self.theme.sort_btn;
+                    visuals.widgets.hovered.weak_bg_fill = self.theme.sort_btn;
+                    visuals.widgets.active.weak_bg_fill = self.theme.sort_btn;
             let old_mode = self.sort_mode;
             ui.label(
                 RichText::new("Sort By: ")
@@ -310,7 +310,7 @@ impl NasClientApp {
                     let queueraw = egui::RichText::new("Clear Queue")
                         .color(self.theme.text_dashboard)
                         .size(14.0);
-                    let queuebttn = egui::Button::new(queueraw).fill(self.theme.refresh_btn); //copycat
+                    let queuebttn = egui::Button::new(queueraw).fill(self.theme.queue_btn);
                     //==========================
                     ui.separator();
                     ui.label(format!("(+{} queued)", self.upload_queue.len())); //made this actually appear onto the screen
@@ -473,7 +473,7 @@ impl NasClientApp {
                                 .color(self.theme.text_primary)
                                 .size(15.0);
                             let lock_button =
-                                egui::Button::new(lock_button_raw).fill(self.theme.move_btn); //copycat
+                                egui::Button::new(lock_button_raw).fill(self.theme.lock_btn_folder);
                             //==========================================================
                             if ui.add(lock_button).clicked() {
                                 if is_locked {
@@ -677,7 +677,7 @@ impl NasClientApp {
                                 .size(15.0);
 
                             let lock_button =
-                                egui::Button::new(lock_button_raw).fill(self.theme.move_btn); //copycat
+                                egui::Button::new(lock_button_raw).fill(self.theme.lock_btn_file);
 
                             if ui.add(lock_button).clicked() {
                                 if is_locked {

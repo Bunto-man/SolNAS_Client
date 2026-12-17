@@ -599,7 +599,12 @@ pub fn load_theme(available_themes: &HashMap<String, AppTheme>) -> (String, AppT
         path_btn: egui::Color32::from_hex("#8b00ff").unwrap(),
         folder_btn: egui::Color32::from_hex("#8b00ff").unwrap(),
         theme_btn: egui::Color32::from_hex("#8b00ff").unwrap(),
-    };
+        queue_btn: egui::Color32::from_hex("#8b00ff").unwrap(),
+        config_btn: egui::Color32::from_hex("#8b00ff").unwrap(),
+        sort_btn: egui::Color32::from_hex("#8b00ff").unwrap(),
+        lock_btn_folder: egui::Color32::from_hex("#8b00ff").unwrap(),
+        lock_btn_file: egui::Color32::from_hex("#8b00ff").unwrap(),
+    }; //needed: queue_btn , config_btn , sort_btn , lock_btn_folder , lock_btn_file
 
     if !std::path::Path::new(STYLE_FILE).exists() {
         println!("Style file not found. Creating {}...", STYLE_FILE);
@@ -623,7 +628,14 @@ pub fn load_theme(available_themes: &HashMap<String, AppTheme>) -> (String, AppT
                            refresh_btn = #8b00ff\n\
                            path_btn = #8b00ff\n\
                            folder_btn = #8b00ff\n\
-                           theme_btn = #8b00ff";
+                           theme_btn = #8b00ff\n\
+                           queue_btn = #8b00ff\n\
+                           config_btn = #8b00ff\n\
+                           sort_btn = #8b00ff\n\
+                           lock_btn_folder = #8b00ff\n\
+                           lock_btn_file = #8b00ff";
+
+        //needed: queue_btn , config_btn , sort_btn , lock_btn_folder , lock_btn_file
         let _ = std::fs::write(STYLE_FILE, default_ini);
         return (active_theme_name, theme);
     }
@@ -678,8 +690,18 @@ pub fn load_theme(available_themes: &HashMap<String, AppTheme>) -> (String, AppT
                     "path_btn" => theme.path_btn = parse_hex(hex_val, theme.path_btn),
                     "folder_btn" => theme.folder_btn = parse_hex(hex_val, theme.folder_btn),
                     "theme_btn" => theme.theme_btn = parse_hex(hex_val, theme.theme_btn),
+                    "queue_btn" => theme.queue_btn = parse_hex(hex_val, theme.queue_btn),
+                    "config_btn" => theme.config_btn = parse_hex(hex_val, theme.config_btn),
+                    "sort_btn" => theme.sort_btn = parse_hex(hex_val, theme.sort_btn),
+                    "lock_btn_folder" => {
+                        theme.lock_btn_folder = parse_hex(hex_val, theme.lock_btn_folder)
+                    }
+                    "lock_btn_file" => {
+                        theme.lock_btn_file = parse_hex(hex_val, theme.lock_btn_file)
+                    }
                     _ => {}
                 }
+                //needed: queue_btn , config_btn , sort_btn , lock_btn_folder , lock_btn_file
             }
         }
     }
@@ -743,8 +765,18 @@ pub fn load_theme_templates() -> HashMap<String, AppTheme> {
                 "path_btn" => current_theme.path_btn = parse_hex(hex, current_theme.path_btn),
                 "folder_btn" => current_theme.folder_btn = parse_hex(hex, current_theme.folder_btn),
                 "theme_btn" => current_theme.theme_btn = parse_hex(hex, current_theme.theme_btn),
+                "queue_btn" => current_theme.queue_btn = parse_hex(hex, current_theme.queue_btn),
+                "config_btn" => current_theme.config_btn = parse_hex(hex, current_theme.config_btn),
+                "sort_btn" => current_theme.sort_btn = parse_hex(hex, current_theme.sort_btn),
+                "lock_btn_folder" => {
+                    current_theme.lock_btn_folder = parse_hex(hex, current_theme.lock_btn_folder)
+                }
+                "lock_btn_file" => {
+                    current_theme.lock_btn_file = parse_hex(hex, current_theme.lock_btn_file)
+                }
+
                 _ => {}
-            }
+            } //needed: queue_btn , config_btn , sort_btn , lock_btn_folder , lock_btn_file
         }
     }
 
@@ -788,9 +820,14 @@ pub fn save_theme(theme_name: &str, theme: &AppTheme) {
          refresh_btn = {}\n\
          path_btn = {}\n\
          folder_btn = {}\n\
-         theme_btn = {}\n
+         theme_btn = {}\n\
+         queue_btn = {}\n\
+         config_btn = {}\n\
+         sort_btn = {}\n\
+         lock_btn_folder = {}\n\
+         lock_btn_file = {}\n
          ",
-        theme_name,
+        theme_name, //needed: queue_btn , config_btn , sort_btn , lock_btn_folder , lock_btn_file
         color_to_hex(theme.background),
         color_to_hex(theme.text_primary),
         color_to_hex(theme.text_dashboard),
@@ -807,6 +844,11 @@ pub fn save_theme(theme_name: &str, theme: &AppTheme) {
         color_to_hex(theme.path_btn),
         color_to_hex(theme.folder_btn),
         color_to_hex(theme.theme_btn),
+        color_to_hex(theme.queue_btn),
+        color_to_hex(theme.config_btn),
+        color_to_hex(theme.sort_btn),
+        color_to_hex(theme.lock_btn_folder),
+        color_to_hex(theme.lock_btn_file),
     );
 
     let _ = std::fs::write(STYLE_FILE, ini_content);

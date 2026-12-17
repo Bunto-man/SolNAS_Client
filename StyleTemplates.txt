@@ -1,6 +1,6 @@
 Here are some templates to use in the client!
 Simply copy paste them into the style.ini file after running the program.
-
+new colors leech off old colors for now.               connect to queue, download to sort,  theme to config.  move to lock
 
 PinkPig:
 
@@ -21,7 +21,11 @@ refresh_btn = #ff8b8b
 path_btn = #ff8b8b
 folder_btn = #f535c5
 theme_btn = #ff8b8b
-
+queue_btn = #c183ce
+config_btn = #ff8b8b
+sort_btn = #f535c5
+lock_btn_folder = #ff8b8b
+lock_btn_file = #ff8b8b
 
 Powerline:
 

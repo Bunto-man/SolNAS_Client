@@ -84,7 +84,12 @@ struct AppTheme {
     path_btn: egui::Color32,
     folder_btn: egui::Color32,
     theme_btn: egui::Color32,
-} //add onto these as you need to.
+    queue_btn: egui::Color32,
+    config_btn: egui::Color32,
+    sort_btn: egui::Color32,
+    lock_btn_folder: egui::Color32,
+    lock_btn_file: egui::Color32,
+} //add onto these as you need to. //needed: queue_btn , config_btn , sort_btn , lock_btn_folder , lock_btn_file
 //------------------------------------------------------------------------------------------
 // --- Background Worker Messages ---
 enum AppMsg {
@@ -265,7 +270,13 @@ impl Default for AppTheme {
             path_btn: egui::Color32::GRAY,
             folder_btn: egui::Color32::GRAY,
             theme_btn: egui::Color32::GRAY,
+            queue_btn: egui::Color32::GRAY,
+            config_btn: egui::Color32::GRAY,
+            sort_btn: egui::Color32::GRAY,
+            lock_btn_folder: egui::Color32::GRAY,
+            lock_btn_file: egui::Color32::GRAY,
         }
+        //needed: queue_btn , config_btn , sort_btn , lock_btn_folder , lock_btn_file
     }
 }
 
